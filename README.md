@@ -35,3 +35,9 @@ engine in the browser through Pyodide, with no backend. Its `manifest.json`
 records the engine source digest and pinned browser runtime. To update it, build
 `dist/web-demo.zip` from the World Generator project and replace this static
 folder with the archive's `world-generator` directory.
+
+Bulk review demo lives in `public/bulk-review-demo/`. It is the production
+build of the separate `bulk-review-demo` project, and `build.json` identifies
+the source revision. It has no entry in `src/content/projects`, so the home page
+does not link to it. To update it, run `npm run build` in that project and
+replace this folder's files with the contents of its `dist` directory.
