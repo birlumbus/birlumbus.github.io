@@ -38,7 +38,7 @@ test('the built homepage versions its cloth and project preview assets', async (
     assert.ok(bundles.some(bundle => bundle.includes(terrain)), 'The globe renderer must reference the deployed terrain');
     const triggers = [...html.matchAll(/<a\b[^>]*\bdata-world-preview-trigger\b[^>]*>/g)];
     assert.equal(triggers.length, 1, 'Only world generator should trigger a globe preview');
-    assert.match(triggers[0][0], /href="\/world-generator\/"/, 'The preview link must retain direct project navigation');
+    assert.match(triggers[0][0], /href="\/world-generator\/atlas\/"/, 'The preview link must retain direct project navigation');
     const starTriggers = [...html.matchAll(/<a\b[^>]*\bdata-starfield-preview-trigger\b[^>]*>/g)];
     assert.equal(starTriggers.length, 1, 'Starfield should also have its own preview trigger');
     assert.match(starTriggers[0][0], /href="\/starfield\/"/, 'Starfield must retain direct project navigation');

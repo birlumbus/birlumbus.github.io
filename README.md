@@ -30,11 +30,12 @@ Trebuchet is maintained separately in `birlumbus/trebuchet`. Its generated files
 
 After exporting Trebuchet, run `node scripts/sync-trebuchet-preview.mjs /path/to/trebuchet` from this repository to update the homepage rig and crew artwork from that same source revision.
 
-World Generator lives in `public/world-generator/`. It runs the packaged Python
-engine in the browser through Pyodide, with no backend. Its `manifest.json`
-records the engine source digest and pinned browser runtime. To update it, build
-`dist/web-demo.zip` from the World Generator project and replace this static
-folder with the archive's `world-generator` directory.
+The featured World Generator lives in `public/world-generator/atlas/`.
+It runs entirely in the browser using compressed simulation snapshots.
+[Build and validation notes](tools/atlas/README.md) cover the standalone
+edition, snapshot generation and the homepage globe. The earlier Python
+and Pyodide version remains at `public/world-generator/`. Preserve its
+`atlas/` subdirectory when refreshing the older files.
 
 Bulk review demo lives in `public/bulk-review-demo/`. It is the production
 build of the separate `bulk-review-demo` project, and `build.json` identifies

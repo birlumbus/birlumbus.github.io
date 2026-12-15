@@ -1,6 +1,6 @@
 import meshUrl from '../assets/world-preview.bin?url';
 
-// Seed 42, sampled from the project's checked-in starter terrain. The packed
+// Seed 0, sampled by tools/atlas/home-preview.cjs. The packed
 // mesh contains 10,242 normalized int16 xyz positions, int16 heights in metres,
 // then 61,440 uint16 face indices, all little-endian.
 const VERTICES = 10242;
@@ -20,8 +20,8 @@ class PearlGlobe {
     this.data = data;
     this.gl = canvas.getContext('webgl2', { alpha: true, antialias: true });
     if (!this.gl) throw new Error('WebGL 2 unavailable');
-    this.yaw = -1.9973636080900783;
-    this.pitch = .42206209176072806;
+    this.yaw = 0;
+    this.pitch = 0;
     this.frame = 0;
     this.lastTime = null;
     this.rotating = false;

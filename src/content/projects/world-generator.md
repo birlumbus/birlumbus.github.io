@@ -3,13 +3,13 @@ title: world generator
 year: 2026
 tags:
   - Procedural terrain
-  - WebGL
+  - JavaScript
   - Python
 links:
-  live: https://birlumbus.github.io/world-generator/
+  live: https://birlumbus.github.io/world-generator/atlas/
 featured: true
 order: 6
 accent: '#80d4d1'
 ---
 
-Generate a world from a seed and explore detailed regional terrain on an interactive globe or 2D map.
+Reshape a simulated planet from a seed. Explore its coastlines, mountain ranges and tectonic plates on a globe or map.
