@@ -15,7 +15,7 @@ test('the built homepage versions its cloth and project preview assets', async (
     ], { cwd: fileURLToPath(new URL('../', import.meta.url)), stdio: 'pipe' });
     const html = await readFile(join(output, 'index.html'), 'utf8');
     const projectLinks = [...html.matchAll(/<a\b[^>]*\bclass="project-link"[^>]*\bhref="([^"]+)"/g)];
-    assert.equal(projectLinks.length, 5, 'The homepage should link to all five featured experiences');
+    assert.equal(projectLinks.length, 6, 'The homepage should link to all six featured experiences');
     for (const [, href] of projectLinks) {
       const destination = new URL(href, 'http://127.0.0.1:4321');
       assert.equal(destination.origin, 'http://127.0.0.1:4321', 'Experience links must stay on the preview host');
@@ -48,6 +48,12 @@ test('the built homepage versions its cloth and project preview assets', async (
     assert.match(trebuchetTriggers[0][0], /href="\/trebuchet\/"/, 'Trebuchet must retain direct project navigation');
     assert.match(html, /data-trebuchet-preview[^>]*aria-hidden="true"/, 'The decorative trebuchet stays out of the accessibility tree');
     assert.ok(files.some(file => /^trebuchet-preview-renderer\.[\w-]+\.js$/.test(file)), 'The trebuchet renderer must have a build-generated versioned URL');
+    const kanjiTriggers = [...html.matchAll(/<a\b[^>]*\bdata-kanji-preview-trigger\b[^>]*>/g)];
+    assert.equal(kanjiTriggers.length, 1, 'Only Game Reader should trigger the kanji preview');
+    assert.match(kanjiTriggers[0][0], /href="\/game-reader-demo\/"/, 'Game Reader must open the demo directly');
+    assert.match(html, /data-kanji-preview[^>]*aria-hidden="true"/, 'The kanji are decorative');
+    assert.ok(files.some(file => /^kanji-preview-renderer\.[\w-]+\.js$/.test(file)), 'Kanji should load in a separate preview bundle');
+    assert.ok((await stat(join(output, 'licenses/yuji-syuku.txt'))).size > 0, 'Include the kanji font license');
     const chimesTriggers = [...html.matchAll(/<a\b[^>]*\bdata-chimes-preview-trigger\b[^>]*>/g)];
     assert.equal(chimesTriggers.length, 1, 'Chimes needs its own hover and keyboard preview trigger');
     assert.match(chimesTriggers[0][0], /href="\/floating-chimes\/"/, 'Chimes must retain direct project navigation');

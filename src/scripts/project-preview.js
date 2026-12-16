@@ -32,6 +32,12 @@ const previews = [
     element: document.querySelector('[data-chimes-preview]'),
     load: canvas => import('./chimes-preview-renderer.js').then(module => module.createChimesPreview(canvas)),
   },
+  {
+    name: 'Kanji',
+    trigger: document.querySelector('[data-kanji-preview-trigger]'),
+    element: document.querySelector('[data-kanji-preview]'),
+    load: canvas => import('./kanji-preview-renderer.js').then(module => module.createKanjiPreview(canvas)),
+  },
 ].filter(preview => preview.trigger && preview.element);
 
 let hovered = null, focused = null, active = null, revision = 0;

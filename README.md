@@ -43,8 +43,10 @@ the source revision. It has no entry in `src/content/projects`, so the home page
 does not link to it. To update it, run `npm run build` in that project and
 replace this folder's files with the contents of its `dist` directory.
 
-The Game Reader demo lives in `public/game-reader-demo/` with a direct URL
-and no homepage entry. Each click in the game reveals one of five
+The homepage links to the Game Reader demo in `public/game-reader-demo/`.
+Its hover and keyboard preview loads a [Yuji Syuku](https://github.com/google/fonts/tree/main/ofl/yujisyuku)
+font subset on demand (see `public/licenses/yuji-syuku.txt`).
+Each click in the game reveals one of five
 captioned lines from a gameplay recording. The demo works offline and
 links to the full game on PLiCy.
 Keep the credit to [ととと](https://www.freem.ne.jp/win/game/23801) with the clip.
